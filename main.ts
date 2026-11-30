@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,4 +7,8 @@ import { fileURLToPath } from "node:url";
 const repoDir = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-copyFileSync(join(repoDir, "entry.png"), join(outDir, "entry.png"));
+const posterPath = join(repoDir, "entry.png");
+if (!existsSync(posterPath)) {
+  throw new Error("entry.png missing from repo");
+}
+copyFileSync(posterPath, join(outDir, "entry.png"));
